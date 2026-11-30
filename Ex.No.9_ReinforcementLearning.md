@@ -132,7 +132,8 @@ public class RollerAgent : Agent
         continuous[1] = Input.GetAxis("Vertical");
     }
 }
-
+```
+```
 2. Create a "Rollerball.yaml" file (create a Config folder inside your project ) attach the following code 
 
 behaviors:
@@ -157,6 +158,7 @@ behaviors:
     max_steps: 500000
     time_horizon: 64
     summary_freq: 10000
+```
 ### Output:
 
 
