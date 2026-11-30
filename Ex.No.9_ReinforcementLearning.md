@@ -49,9 +49,9 @@ tensorboard --logdir results
 16 Get the results by running the localhost on specific port ( shown in tensorboard)
 ```  
 ### Program:
-```
-1. File : RollerAgent.cs 
 
+1. File : RollerAgent.cs 
+```
 using UnityEngine;
 using Unity.MLAgents;
 using Unity.MLAgents.Sensors;
@@ -133,9 +133,9 @@ public class RollerAgent : Agent
     }
 }
 ```
-```
-2. Create a "Rollerball.yaml" file (create a Config folder inside your project ) attach the following code 
 
+2. Create a "Rollerball.yaml" file (create a Config folder inside your project ) attach the following code 
+```
 behaviors:
   RollerBallBehavior:
     trainer_type: ppo
