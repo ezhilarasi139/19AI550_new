@@ -161,11 +161,18 @@ behaviors:
 ```
 ### Output:
 
+#### Scene veiw:
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/ead73b11-07ad-473e-8084-9685c5af51e6" />
 
 
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/602175ed-72a4-4316-8a01-71b2c8b4a244" />
+
+#### Game veiw:
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/b4844c61-8d61-403c-88c2-6bc9102874dc" />
 
 
-
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/54a94701-0d6a-4206-bd47-a7cc4465a1be" />
 
 
 
