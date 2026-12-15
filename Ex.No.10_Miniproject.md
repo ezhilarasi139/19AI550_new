@@ -100,5 +100,11 @@ public class GameManager : MonoBehaviour
 ```
 ### Output:
 
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/f80e5bca-dfdb-494d-acf1-523a79552c4a" />
+
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/4b1d70f4-ec59-4230-ae1c-ed9c3ab476bb" />
+
+
 ### Result:
 Thus, the 3D Treasure Hunt game was developed successfully using Unity and adopted Artificial Intelligence (AI) technology through enemy chasing behaviour.
