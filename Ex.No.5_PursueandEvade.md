@@ -36,22 +36,22 @@ To write a program to simulate the process of Pursue and Evade behavior in Unity
 8. Stop the program
 #### playerMovement.cs
 ```
-
 using System.Collections;
 using System.Collections.Generic;
-
 using UnityEngine;
 
 public class Player_movement : MonoBehaviour
 {
-    public float speed = 5f;
-
+    public float speed;
+    void Start()
+    {
+        float xdir = Input.GetAxis("Horizontal") * speed;
+        float zdir = Input.GetAxis("Vertical") * speed;
+        transform.position = new Vector3(xdir, zdir);
+    }
     void Update()
     {
-        float xdir = Input.GetAxis("Horizontal") * speed * Time.deltaTime;
-        float zdir = Input.GetAxis("Vertical") * speed * Time.deltaTime;
 
-        transform.position += new Vector3(xdir, 0f, zdir);
     }
 }
 
@@ -64,30 +64,26 @@ using UnityEngine.AI;
 
 public class Evader : MonoBehaviour
 {
+    
     public NavMeshAgent agent;
     public Transform target;
-    public float evadespeed = 6f;
-    public float evadeDistance = 5f;
-
+    public float evadespeed;
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
     }
 
+    void evade()
+    {
+        Vector3 fleedir = transform.position - target.position;
+        Vector3 evadeposition = transform.position + fleedir.normalized * evadespeed;
+        agent.SetDestination(evadeposition);
+
+    }
+    
     void Update()
     {
-        if (agent == null || target == null) return;
-
-        Vector3 fleeDirection = transform.position - target.position;
-
-        if (fleeDirection.sqrMagnitude < 0.01f)
-            fleeDirection = transform.forward;
-
-        Vector3 evadePosition =
-            transform.position + fleeDirection.normalized * evadeDistance;
-
-        agent.speed = evadespeed;
-        agent.SetDestination(evadePosition);
+        evade();
     }
 }
 
@@ -101,39 +97,24 @@ using UnityEngine.AI;
 
 public class Pursuer : MonoBehaviour
 {
+    
     public NavMeshAgent agent;
     public Transform target;
-    public float speed = 4f;
-    public float predictionTime = 1f;
-
+    public float speed;
     void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
+        agent = this.GetComponent<NavMeshAgent>();
     }
-
+    void pursue()
+    {
+        Vector3 targetvelocity = target.position - transform.position;
+        Vector3 futurepos = transform.position + targetvelocity.normalized * speed;
+        agent.SetDestination(futurepos);
+    }
+    
     void Update()
     {
-        if (agent == null || target == null) return;
-
-        Vector3 targetVelocity = Vector3.zero;
-
-        Player_movement playerMovement =
-            target.GetComponent<Player_movement>();
-
-        if (playerMovement != null)
-        {
-            float horizontal = Input.GetAxis("Horizontal");
-            float vertical = Input.GetAxis("Vertical");
-
-            targetVelocity = new Vector3(horizontal, 0f, vertical)
-                             * playerMovement.speed;
-        }
-
-        Vector3 futurePosition =
-            target.position + targetVelocity * predictionTime;
-
-        agent.speed = speed;
-        agent.SetDestination(futurePosition);
+        pursue();
     }
 }
 
