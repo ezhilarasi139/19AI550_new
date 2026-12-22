@@ -24,61 +24,46 @@ To write a program to simulate the process of seek and Flee behavior in Unity wi
 14. Stop the program
     
 ### Program:
+
+#### seekScript.cs
 ```
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public class seekScript : MonoBehaviour
 {
-    // Start is called before the first frame update
-    public Transform target;  // The object to seek
-    public float speed = 5f;  // Movement speed
-    void Start()
-    {
-        
-    }
+    public Transform target;
+    public float speed = 5f;
 
-    // Update is called once per frame
     void Update()
     {
-        if (target == null) return;  // Exit if no target is assigned
+        if (target == null) return;
 
-        // Calculate the desired direction
         Vector3 direction = (target.position - transform.position).normalized;
-
-        // Move the object towards the target
         transform.position += direction * speed * Time.deltaTime;
     }
 }
+
 ```
+#### fleeScript.cs
 ```
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public class fleeScript : MonoBehaviour
 {
-    // Start is called before the first frame update
-    public Transform target;  // The object to seek
-    public float speed = 5f;  // Movement speed
-    void Start()
-    {
-        
-    }
+    public Transform target;
+    public float speed = 5f;
 
-    // Update is called once per frame
     void Update()
     {
-        if (target == null) return;  // Exit if no target is assigned
+        if (target == null) return;
 
-        // Calculate the desired direction
-        Vector3 direction = (transform.position-target.position).normalized;
-
-        // Move the object towards the target
+        Vector3 direction = (transform.position - target.position).normalized;
         transform.position += direction * speed * Time.deltaTime;
     }
 }
+
 ```
 ### Output:
 
