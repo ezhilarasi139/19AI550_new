@@ -18,7 +18,6 @@
 ### Program 
 ```
 using UnityEngine;
-
 public class TransformOperations : MonoBehaviour
 {
     public Transform object1;
@@ -30,24 +29,25 @@ public class TransformOperations : MonoBehaviour
     public float scaleSpeed = 0.5f;
 
     void Update()
-    {
+    {      
         if (object1 != null)
         {
-            object1.Translate(Vector3.right * moveSpeed * Time.deltaTime);
-        }
+         
+             object1.Translate(0.02f,0,0);
 
+        }
         if (object2 != null)
         {
-            object2.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
+        
+            object2.Rotate(0,0.02f.0);
         }
 
+        
         if (object3 != null)
         {
-            float scaleChange =
-                Mathf.PingPong(Time.time * scaleSpeed, 1f) + 0.5f;
+           
+            object3.localScale+=new Vector3(0.02f.0.02f,0);
 
-            object3.localScale =
-                new Vector3(scaleChange, scaleChange, scaleChange);
         }
     }
 }
